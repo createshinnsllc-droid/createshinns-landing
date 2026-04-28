@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Infrastructure — CreateShinns LLC</title>
+  <meta name="description" content="Custom AI agent deployment. Local-first, revenue-focused, fully autonomous. Built and operated by CreateShinns LLC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .services-hero { padding: 7rem 3rem 5rem; text-align: center; }
+    .services-hero h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 1.5rem; }
+    .services-hero .subtitle { font-size: 1.2rem; color: var(--text-secondary); max-width: 640px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .hero-cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .stat-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stat-item { background: var(--bg); padding: 2rem; text-align: center; }
+    .stat-num { font-size: 2.2rem; font-weight: 900; color: var(--text); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+    .feature-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: border-color 0.2s, transform 0.2s; }
+    .feature-card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+    .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .feature-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; }
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .tier-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; position: relative; transition: border-color 0.2s; }
+    .tier-card:hover { border-color: var(--border-hover); }
+    .tier-card.featured { border-color: var(--accent); box-shadow: 0 0 40px rgba(99,102,241,0.1); }
+    .tier-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.3rem 1rem; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .tier-name { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .tier-card.featured .tier-name { color: var(--accent-light); }
+    .tier-price { font-size: 3rem; font-weight: 900; color: var(--text); line-height: 1; }
+    .tier-price-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; margin-bottom: 2rem; }
+    .tier-features { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .tier-features li { display: flex; gap: 0.75rem; font-size: 0.88rem; color: var(--text-secondary); align-items: flex-start; }
+    .tier-features li .chk { color: var(--green); flex-shrink: 0; font-weight: 700; margin-top: 0.05rem; }
+    .btn-tier { display: block; text-align: center; padding: 0.9rem; border-radius: var(--radius); font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; }
+    .btn-tier-outline { border: 1px solid rgba(255,255,255,0.12); color: var(--text-secondary); }
+    .btn-tier-outline:hover { border-color: var(--accent); color: var(--accent-light); }
+    .btn-tier-accent { background: var(--accent); color: #fff; }
+    .btn-tier-accent:hover { background: var(--accent-light); }
+    .case-study { background: var(--bg-card); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: 3rem; }
+    .cs-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 1rem; }
+    .cs-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; }
+    .cs-metric { background: rgba(255,255,255,0.03); border-radius: var(--radius); padding: 1.2rem; text-align: center; }
+    .cs-metric-val { font-size: 1.8rem; font-weight: 900; color: var(--accent-light); }
+    .cs-metric-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .cs-quote { border-left: 3px solid var(--accent); padding-left: 1.5rem; color: var(--text-secondary); font-style: italic; line-height: 1.7; }
+    .cs-quote footer { font-style: normal; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.75rem; }
+    .cta-section { text-align: center; padding: 6rem 3rem; }
+    .cta-section h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; margin-bottom: 1rem; }
+    .cta-section p { color: var(--text-secondary); font-size: 1.1rem; max-width: 520px; margin: 0 auto 2.5rem; }
+    .cta-email { display: inline-block; background: var(--accent); color: #fff; font-weight: 700; font-size: 1.05rem; padding: 1.1rem 2.5rem; border-radius: var(--radius); text-decoration: none; transition: background 0.2s; }
+    .cta-email:hover { background: var(--accent-light); }
+    .stack-pill { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.8rem; color: var(--text-secondary); }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.8)} }
+    @media (max-width: 640px) {
+      .stat-bar { grid-template-columns: repeat(2,1fr); }
+      .cs-metrics { grid-template-columns: repeat(2,1fr); }
+      .services-hero { padding: 5rem 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+
+    <nav class="navbar">
+      <div class="logo-container">
+        <div class="logo-icon">C</div>
+        <div class="logo-text">CreateShinns</div>
+      </div>
+      <div class="nav-links">
+        <a href="./index.html">Content Studio</a>
+        <a href="#stack">The Stack</a>
+        <a href="#services">Services</a>
+        <a href="#case-study">Case Study</a>
+      </div>
+      <a href="mailto:tydro@createshinns.com?subject=AI Agent Services" class="btn btn-primary btn-sm">Book a Call</a>
+    </nav>
+
+    <main>
+
+      <!-- HERO -->
+      <section class="services-hero">
+        <div class="badge" style="margin-bottom:1.5rem">AI Agent Infrastructure</div>
+        <h1>Autonomous AI.<br><span class="gradient-text">Real Revenue.</span></h1>
+        <p class="subtitle">We deploy, configure, and maintain custom AI agent stacks — local-first, fully automated, built to compound your operation while you sleep.</p>
+        <div class="hero-cta-row">
+          <a href="mailto:tydro@createshinns.com?subject=AI Agent Stack - Get Started" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="#services" class="btn btn-ghost">View Services ↓</a>
+        </div>
+        <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:2rem">
+          <div class="stack-pill"><span class="pill-dot"></span>Stack live in production</div>
+          <div class="stack-pill">Qwen 27B — local, private</div>
+          <div class="stack-pill">M1 Max · 32GB · 65k context</div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <div class="stat-bar">
+        <div class="stat-item"><div class="stat-num">27B</div><div class="stat-label">Local Model Params</div></div>
+        <div class="stat-item"><div class="stat-num">65k</div><div class="stat-label">Context Window</div></div>
+        <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Autonomous Ops</div></div>
+        <div class="stat-item"><div class="stat-num">$0</div><div class="stat-label">Cloud Compute</div></div>
+      </div>
+
+      <!-- WHAT WE BUILD -->
+      <section id="stack" class="section">
+        <div class="section-header">
+          <div class="badge">What We Deploy</div>
+          <h2>Full Agent Infrastructure</h2>
+          <p class="section-desc">Not chatbots. Not wrappers. Production AI agent stacks that own your compute and run on your terms.</p>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card"><div class="feature-icon">🧠</div><h3>Local-First Intelligence</h3><p>Your data never leaves your hardware. Private 27B models on your GPU — no API costs, no data exposure, no third-party dependency.</p></div>
+          <div class="feature-card"><div class="feature-icon">⚙️</div><h3>Autonomous Pipelines</h3><p>Cron-driven agents that research, write, analyze, and deliver while you sleep. Revenue automation that compounds daily without manual intervention.</p></div>
+          <div class="feature-card"><div class="feature-icon">📡</div><h3>Multi-Platform Delivery</h3><p>Telegram, Discord, API server, web dashboard — your agent meets you where you work, with channel-specific personalities and permissions.</p></div>
+          <div class="feature-card"><div class="feature-icon">💾</div><h3>Persistent Memory</h3><p>Agents that remember across sessions. Long-term memory via vector databases, session checkpoints, and quad-memory saves. No context amnesia.</p></div>
+          <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Self-Healing Systems</h3><p>Guardian scripts monitor disk, model servers, and gateway health every 5 minutes. Auto-restart, Telegram alerts, fallback chains — zero-downtime by design.</p></div>
+          <div class="feature-card"><div class="feature-icon">💰</div><h3>Revenue-First Architecture</h3><p>Built around your money metrics. Content pipeline, Stripe integration, deliverable archiving — every component maps to revenue generation or cost reduction.</p></div>
+        </div>
+      </section>
+
+      <!-- SERVICES / PRICING -->
+      <section id="services" class="section section-dark">
+        <div class="section-header">
+          <div class="badge">Service Tiers</div>
+          <h2>Pick Your Level</h2>
+          <p class="section-desc">All tiers include a 30-day stability guarantee and receipts for every action the system takes.</p>
+        </div>
+        <div class="tier-grid">
+
+          <div class="tier-card">
+            <div class="tier-name">Starter</div>
+            <div class="tier-price">$500</div>
+            <div class="tier-price-sub">One-time setup</div>
+            <ul class="tier-features">
+              <li><span class="chk">✓</span>Hermes agent deployment on your hardware</li>
+              <li><span class="chk">✓</span>Telegram bot integration + channel routing</li>
+              <li><span class="chk">✓</span>3 cron automation jobs (research, digest, memory)</li>
+              <li><span class="chk">✓</span>1 custom skill</li>
+              <li><span class="chk">✓</span>Guardian + heartbeat monitoring</li>
+              <li><span class="chk">✓</span>30-day stability guarantee</li>
+            </ul>
+            <a href="mailto:tydro@createshinns.com?subject=Starter Tier — AI Agent Setup" class="btn-tier btn-tier-outline">Get Started</a>
+          </div>
+
+          <div class="tier-card featured">
+            <div class="tier-badge">Most Popular</div>
+            <div class="tier-name">Pro</div>
+            <div class="tier-price">$1,500</div>
+            <div class="tier-price-sub">Setup + $300/mo maintenance</div>
+            <ul class="tier-features">
+              <li><span class="chk">✓</span>Everything in Starter</li>
+              <li><span class="chk">✓</span>Local 27B model + full stack deployment</li>
+              <li><span class="chk">✓</span>Persistent memory (vector + session checkpoints)</li>
+              <li><span class="chk">✓</span>Revenue content pipeline (YouTube → products)</li>
+              <li><span class="chk">✓</span>3 custom skills + unlimited cron jobs</li>
+              <li><span class="chk">✓</span>Stripe payment integration</li>
+              <li><span class="chk">✓</span>Monthly optimization review</li>
+            </ul>
+            <a href="mailto:tydro@createshinns.com?subject=Pro Tier — AI Agent Setup" class="btn-tier btn-tier-accent">Get Started</a>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-name">Enterprise</div>
+            <div class="tier-price">$3k+</div>
+            <div class="tier-price-sub">Custom scope + retainer</div>
+            <ul class="tier-features">
+              <li><span class="chk">✓</span>Everything in Pro</li>
+              <li><span class="chk">✓</span>Multi-node factory orchestration</li>
+              <li><span class="chk">✓</span>Custom model fine-tuning</li>
+              <li><span class="chk">✓</span>White-label deployment</li>
+              <li><span class="chk">✓</span>Priority support + SLA</li>
+              <li><span class="chk">✓</span>Team training + full documentation</li>
+            </ul>
+            <a href="mailto:tydro@createshinns.com?subject=Enterprise — AI Agent Infrastructure" class="btn-tier btn-tier-outline">Contact Us</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CASE STUDY -->
+      <section id="case-study" class="section">
+        <div class="section-header">
+          <div class="badge">Live Case Study</div>
+          <h2>The Stack We Sell Is the Stack We Run</h2>
+          <p class="section-desc">Not a pitch deck. Every tool, pipeline, and automation on this page was built with and operates on the Hermes stack.</p>
+        </div>
+        <div class="case-study">
+          <div class="cs-label">Production Deployment — Mac Studio M1 Max · 32GB Unified Memory</div>
+          <p style="color:var(--text-secondary);line-height:1.7;max-width:680px">Qwen 27B running locally at 65k context. 8 cron jobs operating autonomously. Self-healing guardian monitoring disk, model servers, and gateway every 5 minutes. Content factory producing alpha intelligence missions on a 5-minute cycle, archiving quality-tiered deliverables to disk.</p>
+          <div class="cs-metrics">
+            <div class="cs-metric"><div class="cs-metric-val">5 min</div><div class="cs-metric-label">Factory cycle time</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">8</div><div class="cs-metric-label">Cron jobs live</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">AAA</div><div class="cs-metric-label">Output quality tier</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">$0</div><div class="cs-metric-label">Cloud compute cost</div></div>
+          </div>
+          <blockquote class="cs-quote">
+            "Revenue over activity. Automation over manual. Systems over one-offs. Receipts over promises. If it doesn't produce verifiable output, it doesn't ship."
+            <footer>— Hermes Constitution, CreateShinns LLC · Operating since 2026</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-section">
+        <h2>Ready to deploy?</h2>
+        <p>30-minute strategy call. We scope your stack, pick your tier, and have you operational within a week.</p>
+        <a href="mailto:tydro@createshinns.com?subject=AI Agent Stack — Book Strategy Call" class="cta-email">tydro@createshinns.com →</a>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:1.5rem">Also runs the Content Studio — <a href="./index.html" style="color:var(--accent-light);text-decoration:none">turn any YouTube video into a revenue package for $29 →</a></p>
+      </section>
+
+    </main>
+
+    <footer style="border-top:1px solid var(--border);padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.8rem;color:var(--text-muted)">
+      <div style="font-weight:600;color:var(--text-secondary)">CreateShinns LLC</div>
+      <div>Built with the Hermes AI Agent Stack · Local-first, always.</div>
+      <div>© 2026 CreateShinns LLC. All rights reserved.</div>
+    </footer>
+
+  </div>
+</body>
+</html>
