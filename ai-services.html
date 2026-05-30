@@ -74,6 +74,7 @@
       </div>
       <div class="nav-links">
         <a href="./index.html">Content Studio</a>
+        <a href="#showcase">Our Work</a>
         <a href="#stack">The Stack</a>
         <a href="#services">Services</a>
         <a href="#case-study">Case Study</a>
@@ -121,6 +122,64 @@
           <div class="feature-card"><div class="feature-icon">💾</div><h3>Persistent Memory</h3><p>Agents that remember across sessions. Long-term memory via vector databases, session checkpoints, and quad-memory saves. No context amnesia.</p></div>
           <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Self-Healing Systems</h3><p>Guardian scripts monitor disk, model servers, and gateway health every 5 minutes. Auto-restart, Telegram alerts, fallback chains — zero-downtime by design.</p></div>
           <div class="feature-card"><div class="feature-icon">💰</div><h3>Revenue-First Architecture</h3><p>Built around your money metrics. Content pipeline, Stripe integration, deliverable archiving — every component maps to revenue generation or cost reduction.</p></div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO SHOWCASE -->
+      <section id="showcase" class="showcase-section">
+        <div class="section-header">
+          <div class="badge">PROVEN WORK</div>
+          <h2>What We Actually Build</h2>
+          <p class="section-desc">We don't pitch slides or generic frameworks. Here is a live showcase of active production projects operated by our team.</p>
+        </div>
+        <div class="showcase-grid">
+
+          <!-- PROJECT 1: THE WILL TO SUFFER -->
+          <div class="showcase-card will-to-suffer">
+            <div>
+              <div class="showcase-card-header">
+                <span class="showcase-tag live-channel">Faceless Channel</span>
+                <span class="showcase-tag">Episode 1</span>
+              </div>
+              <h3>The Will to Suffer</h3>
+              <p>A premium faceless philosophical channel. We generate gravelly TTS voice-overs, custom visual styles (dark themes with neon red accents), and render AAA-grade video content completely automatically.</p>
+            </div>
+            <div class="showcase-visual">
+              <div class="video-container">
+                <video controls preload="metadata" poster="./preview.png">
+                  <source src="./will_to_suffer_ep1.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: FAMILY RELIC -->
+          <div class="showcase-card">
+            <div>
+              <div class="showcase-card-header">
+                <span class="showcase-tag cli-utility">Python CLI MVP</span>
+                <span class="showcase-tag">Local-First</span>
+              </div>
+              <h3>Family Relic</h3>
+              <p>Preserving digital family legacies using local AI. Users dictate family histories; Whisper transcribes the speech, and Qwen polishes the raw transcripts into structured narrative vaults.</p>
+            </div>
+            <div class="console-window">
+              <div class="console-header">
+                <div class="console-dot red"></div>
+                <div class="console-dot yellow"></div>
+                <div class="console-dot green"></div>
+              </div>
+              <div class="console-line"><span class="console-prompt">$</span> python3 family_relic.py --record --narrator qwen3.5</div>
+              <div class="console-line console-info">[System] Initializing voice recording pipeline...</div>
+              <div class="console-line console-output">Listening... (Speak your story now)</div>
+              <div class="console-line console-output">Transcribing with Local Whisper model...</div>
+              <div class="console-line console-success">Text: "My grandfather arrived in Savannah in 1948 with just..."</div>
+              <div class="console-line console-info">[Qwen] Formatting narrative structure and polishing syntax...</div>
+              <div class="console-line console-success">Vault updated: /vault/stories/savannah_1948.md ✓</div>
+            </div>
+          </div>
+
         </div>
       </section>
 
