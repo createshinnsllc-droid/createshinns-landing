@@ -318,7 +318,30 @@
               <li><span class="check">✓</span> Delivered to your inbox</li>
               <li><span class="check">✓</span> Markdown — paste anywhere</li>
             </ul>
-            <a href="mailto:tydroelite1@gmail.com?subject=YT%20Repurpose%20Run%20%E2%80%94%20%2429&body=Paste%20your%20YouTube%20URL%20here.%20I%27ll%20reply%20within%202%20hours%20with%20scope%20and%20timeline." class="btn btn-primary btn-lg btn-full" id="cta-buy">Start Your Run →</a>
+            <button type="button" class="btn btn-primary btn-lg btn-full" id="cta-buy" onclick="initiateCheckout()">Start Your Run →</button>
+<script>
+function initiateCheckout() {
+  const btn = document.getElementById('cta-buy');
+  btn.disabled = true;
+  btn.textContent = 'Processing...';
+  fetch('/api/checkout', {method: 'POST'})
+    .then(r => r.json())
+    .then(data => {
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        btn.textContent = 'Start Your Run — $29';
+        btn.disabled = false;
+        alert(data.error || 'Checkout failed. Email tydroelite1@gmail.com');
+      }
+    })
+    .catch(err => {
+      btn.textContent = 'Start Your Run — $29';
+      btn.disabled = false;
+      alert('Network error. Email tydroelite1@gmail.com');
+    });
+}
+</script>
             <p class="guarantee">💰 Not happy? Full refund within 48 hours. No questions.</p>
             <p style="color:var(--text-muted); font-size:0.8rem; text-align:center; margin-top:0.5rem;">Founding cohort — 3 slots this week. Manual process, 48-hr delivery, direct Slack access for revisions.</p>
           </div>

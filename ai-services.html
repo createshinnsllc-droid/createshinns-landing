@@ -205,7 +205,7 @@
               <li><span class="chk">✓</span>Guardian + heartbeat monitoring</li>
               <li><span class="chk">✓</span>30-day stability guarantee</li>
             </ul>
-            <a href="mailto:tydro@createshinns.com?subject=Starter Tier — AI Agent Setup" class="btn-tier btn-tier-outline">Get Started</a>
+            <a class="btn-tier btn-tier-outline" onclick="checkoutTier('price_starter')">Get Started</a>
           </div>
 
           <div class="tier-card featured">
@@ -223,7 +223,7 @@
               <li><span class="chk">✓</span>Stripe payment integration</li>
               <li><span class="chk">✓</span>Monthly optimization review</li>
             </ul>
-            <a href="mailto:tydro@createshinns.com?subject=Pro Tier — AI Agent Setup" class="btn-tier btn-tier-accent">Get Started</a>
+            <a class="btn-tier btn-tier-accent" onclick="checkoutTier('price_pro')">Get Started</a>
           </div>
 
           <div class="tier-card">
@@ -239,7 +239,7 @@
               <li><span class="chk">✓</span>Priority support + SLA</li>
               <li><span class="chk">✓</span>Team training + full documentation</li>
             </ul>
-            <a href="mailto:tydro@createshinns.com?subject=Enterprise — AI Agent Infrastructure" class="btn-tier btn-tier-outline">Contact Us</a>
+            <a class="btn-tier btn-tier-outline" onclick="checkoutTier('price_enterprise')">Contact Us</a>
           </div>
 
         </div>
@@ -285,5 +285,26 @@
     </footer>
 
   </div>
+
+<script>
+function checkoutTier(priceId) {
+  fetch('/api/checkout', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({priceId: priceId})
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      alert(data.error || 'Checkout failed');
+    }
+  })
+  .catch(err => {
+    alert('Network error. Email tydroelite1@gmail.com');
+  });
+}
+</script>
 </body>
 </html>
