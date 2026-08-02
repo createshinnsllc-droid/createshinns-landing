@@ -4,3 +4,7 @@ dist/
 *.local
 .env
 .vite/
+
+# GitHub workflows
+dist/
+node_modules/
